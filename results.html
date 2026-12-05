@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Searchy - Résultats</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="results-header">
+        <a href="index.html" class="logo-small">Searchy</a>
+        <form action="results.html" method="GET" class="search-form-small">
+            <input type="text" name="q" value="iPhone 13" required>
+            <button type="submit">🔍</button>
+        </form>
+    </header>
+
+    <main class="results-main">
+        <h2 class="results-title">Résultats pour : <span id="search-keyword">iPhone 13</span></h2>
+
+        <section class="results-grid">
+            <!-- Carte 1 : Occasion -->
+            <article class="card">
+                <span class="badge badge-used">Occasion</span>
+                <img src="https://via.placeholder.com/250x180?text=iPhone+13" alt="iPhone 13">
+                <div class="card-content">
+                    <h3>iPhone 13 - 128 Go Noir</h3>
+                    <p class="price">420 €</p>
+                    <p class="seller">Provenance : <strong>Leboncoin</strong></p>
+                    <a href="#" class="btn-link">Voir l'annonce</a>
+                </div>
+            </article>
+
+            <!-- Carte 2 : Reconditionné -->
+            <article class="card">
+                <span class="badge badge-refurbished">Reconditionné</span>
+                <img src="https://via.placeholder.com/250x180?text=iPhone+13" alt="iPhone 13">
+                <div class="card-content">
+                    <h3>iPhone 13 - 128 Go Minuit</h3>
+                    <p class="price">489 €</p>
+                    <p class="seller">Provenance : <strong>Back Market</strong></p>
+                    <a href="#" class="btn-link">Voir l'annonce</a>
+                </div>
+            </article>
+
+            <!-- Carte 3 : Neuf -->
+            <article class="card">
+                <span class="badge badge-new">Neuf</span>
+                <img src="https://via.placeholder.com/250x180?text=iPhone+13" alt="iPhone 13">
+                <div class="card-content">
+                    <h3>Apple iPhone 13 (128 Go)</h3>
+                    <p class="price">619 €</p>
+                    <p class="seller">Provenance : <strong>Amazon</strong></p>
+                    <a href="#" class="btn-link">Voir l'annonce</a>
+                </div>
+            </article>
+        </section>
+    </main>
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const rechercheParam = urlParams.get('q');
+  const recherche = rechercheParam ? rechercheParam.toLowerCase().trim() : '';
+
+  // 1. Remplit automatiquement la barre de recherche avec le mot de l'URL
+  if (rechercheParam) {
+    const inputRecherche = document.querySelector('input[name="q"]');
+    if (inputRecherche) {
+      inputRecherche.value = rechercheParam;
+    }
+  }
+
+  if (recherche) {
+    // 2. Change le titre dynamiquement en ciblant le span
+    const titre = document.querySelector('#search-keyword');
+    if (titre) {
+      titre.textContent = rechercheParam;
+    }
+
+    // 3. Filtre les cartes de produits
+    const cartes = document.querySelectorAll('.card');
+    let cartesVisibles = 0;
+    
+    cartes.forEach(carte => {
+      const texteCarte = carte.textContent.toLowerCase();
+
+      if (texteCarte.includes(recherche)) {
+        carte.style.display = 'block';
+        cartesVisibles++;
+      } else {
+        carte.style.display = 'none';
+      }
+    });
+
+    // 4. Affiche "Aucun produit" si rien ne correspond
+    const sectionGrille = document.querySelector('.results-grid');
+    let messageAucun = document.querySelector('#aucun-resultat');
+
+    if (cartesVisibles === 0) {
+      if (!messageAucun) {
+        messageAucun = document.createElement('p');
+        messageAucun.id = 'aucun-resultat';
+        messageAucun.textContent = `Aucun produit ne correspond à "${rechercheParam}".`;
+        messageAucun.style.textAlign = 'center';
+        messageAucun.style.gridColumn = '1 / -1';
+        messageAucun.style.padding = '20px';
+        sectionGrille.appendChild(messageAucun);
+      }
+    } else {
+      if (messageAucun) {
+        messageAucun.remove();
+      }
+    }
+  }
+</script>
+</body>
+</html>
