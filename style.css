@@ -333,4 +333,81 @@ html, body {
     font-weight: 500;
     letter-spacing: 0.5px;
     margin-top: 6px;
+}/* Boutons externes et message vide - results.html */
+.external-links {
+  max-width: 720px;
+  margin: 0 auto 24px;
+  padding: 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.external-links-label {
+  width: 100%;
+  text-align: center;
+  margin: 0 0 4px;
+  color: #444;
+  font-size: 0.98rem;
+}
+
+.btn-ext {
+  display: inline-block;
+  padding: 11px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #fff;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-ext:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+.btn-leboncoin {
+  background-color: #ff6e14;
+}
+
+.btn-ebay {
+  background-color: #0064d2;
+}
+
+.btn-vinted {
+  background-color: #007782;
+}
+
+.no-local-results {
+  grid-column: 1 / -1;
+  max-width: 520px;
+  margin: 10px auto;
+  padding: 20px 22px;
+  text-align: center;
+  background-color: #f8f9fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  color: #333;
+}
+
+.no-local-results p {
+  margin: 0;
+}
+
+.no-local-hint {
+  margin-top: 6px !important;
+  font-size: 0.92rem;
+  color: #666;
+}
+
+@media (max-width: 640px) {
+  .btn-ext {
+    width: 100%;
+    text-align: center;
+    padding: 13px 16px;
+    box-sizing: border-box;
+  }
 }
