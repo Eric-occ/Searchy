@@ -5,13 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Searchy - Résultats</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-size='36' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-    <header class="results-header">
+   <header class="results-header">
         <a href="index.html" class="logo-small">Searchy</a>
         <form action="results.html" method="GET" class="search-form-small">
-            <input type="text" name="q" value="iPhone 13" required>
-            <button type="submit">🔍</button>
+            <div class="input-wrap">
+                <input type="text" name="q" value="iPhone 13" required aria-label="Rechercher un produit">
+                <button type="button" class="clear-btn" aria-label="Effacer la recherche">×</button>
+            </div>
+            <button type="submit" aria-label="Lancer la recherche">🔍</button>
         </form>
     </header>
 
@@ -24,7 +28,12 @@
             <!-- Carte 1 : Occasion -->
             <article class="card">
                 <span class="badge badge-used">Occasion</span>
-                <img src="https://via.placeholder.com/250x180?text=iPhone+13" alt="iPhone 13">
+                <img
+  src="https://via.placeholder.com/250x180?text=iPhone+13"
+  alt="iPhone 13"
+  loading="lazy"
+  onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22240%22 viewBox=%220 0 400 240%22%3E%3Crect width=%22400%22 height=%22240%22 fill=%22%23eef2f7%22/%3E%3Ctext x=%22200%22 y=%22126%22 text-anchor=%22middle%22 fill=%22%2364748b%22 font-family=%22Arial,sans-serif%22 font-size=%2218%22%3EAper%C3%A7u indisponible%3C/text%3E%3C/svg%3E';"
+>
                 <div class="card-content">
                     <h3>iPhone 13 - 128 Go Noir</h3>
                     <p class="price">420 €</p>
@@ -36,7 +45,12 @@
             <!-- Carte 2 : Reconditionné -->
             <article class="card">
                 <span class="badge badge-refurbished">Reconditionné</span>
-                <img src="https://via.placeholder.com/250x180?text=iPhone+13" alt="iPhone 13">
+                <img
+  src="https://via.placeholder.com/250x180?text=iPhone+13"
+  alt="iPhone 13"
+  loading="lazy"
+  onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22240%22 viewBox=%220 0 400 240%22%3E%3Crect width=%22400%22 height=%22240%22 fill=%22%23eef2f7%22/%3E%3Ctext x=%22200%22 y=%22126%22 text-anchor=%22middle%22 fill=%22%2364748b%22 font-family=%22Arial,sans-serif%22 font-size=%2218%22%3EAper%C3%A7u indisponible%3C/text%3E%3C/svg%3E';"
+>
                 <div class="card-content">
                     <h3>iPhone 13 - 128 Go Minuit</h3>
                     <p class="price">489 €</p>
@@ -48,7 +62,12 @@
             <!-- Carte 3 : Neuf -->
             <article class="card">
                 <span class="badge badge-new">Neuf</span>
-                <img src="https://via.placeholder.com/250x180?text=iPhone+13" alt="iPhone 13">
+                <img
+  src="https://via.placeholder.com/250x180?text=iPhone+13"
+  alt="iPhone 13"
+  loading="lazy"
+  onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22240%22 viewBox=%220 0 400 240%22%3E%3Crect width=%22400%22 height=%22240%22 fill=%22%23eef2f7%22/%3E%3Ctext x=%22200%22 y=%22126%22 text-anchor=%22middle%22 fill=%22%2364748b%22 font-family=%22Arial,sans-serif%22 font-size=%2218%22%3EAper%C3%A7u indisponible%3C/text%3E%3C/svg%3E';"
+>
                 <div class="card-content">
                     <h3>Apple iPhone 13 (128 Go)</h3>
                     <p class="price">619 €</p>
@@ -147,5 +166,33 @@
     }
   }
 </script>
+
+    
+
+     <footer class="site-footer">
+        <p>Searchy — Comparateur français · Les annonces s'ouvrent sur les sites partenaires.</p>
+    </footer>
+
+    <script>
+      const inputQ = document.querySelector('input[name="q"]');
+      const clearBtn = document.querySelector('.clear-btn');
+
+      function majBoutonEffacer() {
+        if (!inputQ || !clearBtn) return;
+        clearBtn.style.display = inputQ.value.trim().length > 0 ? 'flex' : 'none';
+      }
+
+      if (inputQ && clearBtn) {
+        majBoutonEffacer();
+        inputQ.addEventListener('input', majBoutonEffacer);
+        clearBtn.addEventListener('click', () => {
+          inputQ.value = '';
+          majBoutonEffacer();
+          inputQ.focus();
+        });
+      }
+    </script>
+</body>
+</html>
 </body>
 </html>
