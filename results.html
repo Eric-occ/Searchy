@@ -17,7 +17,9 @@
 
     <main class="results-main">
         <h2 class="results-title">Résultats pour : <span id="search-keyword">iPhone 13</span></h2>
-<div id="liens-externes" style="max-width: 700px; margin: 0 auto 20px; padding: 0 12px; text-align: center; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center;"></div>
+
+        <div id="liens-externes" class="external-links"></div>
+
         <section class="results-grid">
             <!-- Carte 1 : Occasion -->
             <article class="card">
@@ -56,12 +58,13 @@
             </article>
         </section>
     </main>
+
 <script>
   const urlParams = new URLSearchParams(window.location.search);
   const rechercheParam = urlParams.get('q');
   const recherche = rechercheParam ? rechercheParam.toLowerCase().trim() : '';
 
-  // 1. Remplit automatiquement la barre de recherche avec le mot de l'URL
+  // 1. Remplit automatiquement la barre de recherche
   if (rechercheParam) {
     const inputRecherche = document.querySelector('input[name="q"]');
     if (inputRecherche) {
@@ -70,29 +73,46 @@
   }
 
   if (recherche) {
-    // 2. Change le titre dynamiquement en ciblant le span
+    // 2. Met à jour le titre dynamiquement
     const titre = document.querySelector('#search-keyword');
-  if (titre) {
+    if (titre) {
       titre.textContent = rechercheParam;
     }
+
+    // 3. Génère les boutons externes (Leboncoin, eBay, Vinted)
     const conteneurLiens = document.querySelector('#liens-externes');
     if (conteneurLiens && rechercheParam) {
       const requete = encodeURIComponent(rechercheParam);
-     conteneurLiens.innerHTML = `
-        <span style="width: 100%; display: block;">Rechercher « ${rechercheParam} » directement sur :</span>
-        <a href="https://www.leboncoin.fr/recherche?text=${requete}" target="_blank" rel="noopener noreferrer" class="btn-link">Leboncoin</a>
-        <a href="https://www.ebay.fr/sch/i.html?_nkw=${requete}" target="_blank" rel="noopener noreferrer" class="btn-link">eBay</a>
-        <a href="https://www.vinted.fr/catalog?search_text=${requete}" target="_blank" rel="noopener noreferrer" class="btn-link">Vinted</a>
-      `;
+      conteneurLiens.innerHTML = '';
+
+      const intro = document.createElement('p');
+      intro.className = 'external-links-label';
+      intro.textContent = `Rechercher « ${rechercheParam} » directement sur :`;
+      conteneurLiens.appendChild(intro);
+
+      const sites = [
+        { nom: 'Leboncoin', classe: 'btn-leboncoin', url: `https://www.leboncoin.fr/recherche?text=${requete}` },
+        { nom: 'eBay', classe: 'btn-ebay', url: `https://www.ebay.fr/sch/i.html?_nkw=${requete}` },
+        { nom: 'Vinted', classe: 'btn-vinted', url: `https://www.vinted.fr/catalog?search_text=${requete}` }
+      ];
+
+      sites.forEach(site => {
+        const lien = document.createElement('a');
+        lien.href = site.url;
+        lien.target = '_blank';
+        lien.rel = 'noopener noreferrer';
+        lien.className = `btn-ext ${site.classe}`;
+        lien.textContent = site.nom;
+        conteneurLiens.appendChild(lien);
+      });
     }
 
-    // 3. Filtre les cartes de produits
+    // 4. Filtre les cartes de produits locales
     const cartes = document.querySelectorAll('.card');
     let cartesVisibles = 0;
-    
+
     cartes.forEach(carte => {
       const texteCarte = carte.textContent.toLowerCase();
-
       if (texteCarte.includes(recherche)) {
         carte.style.display = 'block';
         cartesVisibles++;
@@ -101,24 +121,29 @@
       }
     });
 
-    // 4. Affiche "Aucun produit" si rien ne correspond
+    // 5. Affiche un message clair et utile si rien n'est en démo locale
     const sectionGrille = document.querySelector('.results-grid');
     let messageAucun = document.querySelector('#aucun-resultat');
 
     if (cartesVisibles === 0) {
       if (!messageAucun) {
-        messageAucun = document.createElement('p');
+        messageAucun = document.createElement('div');
         messageAucun.id = 'aucun-resultat';
-        messageAucun.textContent = `Aucun produit ne correspond à "${rechercheParam}".`;
-        messageAucun.style.textAlign = 'center';
-        messageAucun.style.gridColumn = '1 / -1';
-        messageAucun.style.padding = '20px';
+        messageAucun.className = 'no-local-results';
+
+        const p1 = document.createElement('p');
+        p1.textContent = `Pas d'annonce enregistrée sur Searchy pour « ${rechercheParam} ».`;
+
+        const p2 = document.createElement('p');
+        p2.className = 'no-local-hint';
+        p2.textContent = 'Clique sur un des boutons ci-dessus pour voir les offres en direct.';
+
+        messageAucun.appendChild(p1);
+        messageAucun.appendChild(p2);
         sectionGrille.appendChild(messageAucun);
       }
-    } else {
-      if (messageAucun) {
-        messageAucun.remove();
-      }
+    } else if (messageAucun) {
+      messageAucun.remove();
     }
   }
 </script>
