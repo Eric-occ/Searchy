@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Searchy - comparateur français - Accueil</title>
+    <meta name="description" content="Searchy — Comparateur français pour rechercher facilement des annonces sur Leboncoin, eBay et Vinted.">
+<meta property="og:title" content="Searchy — Comparateur français">
+<meta property="og:description" content="Recherchez rapidement des produits neufs, d'occasion ou reconditionnés sur Leboncoin, eBay et Vinted.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eric-occ.github.io/Searchy/">
+<meta property="og:locale" content="fr_FR">
     <meta name="description" content="Searchy : comparateur français d'annonces neuves et d'occasion (Leboncoin, eBay, Vinted).">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-size='36' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
@@ -19,10 +25,40 @@
 
             <!-- Le formulaire redirige vers la page results.html quand on clique -->
             <form action="results.html" method="GET" class="search-form">
-                <input type="text" name="q" placeholder="Ex: iPhone 13, Vélo..." required>
-                <button type="submit">Rechercher</button>
+  <div class="input-wrap">
+    <input type="text" name="q" placeholder="Rechercher un produit..." required aria-label="Rechercher un produit">
+    <button type="button" class="clear-btn" aria-label="Effacer la recherche">×</button>
+  </div>
+  <button type="submit">Rechercher</button>
+</form>
             </form>
         </div>
     </main>
+    <script>
+  const inputHome = document.querySelector('.search-form input[name="q"]');
+  const clearHome = document.querySelector('.search-form .clear-btn');
+
+  function majCroixAccueil() {
+    if (!inputHome || !clearHome) return;
+    clearHome.style.display = inputHome.value.trim().length > 0 ? 'flex' : 'none';
+  }
+
+  if (inputHome && clearHome) {
+    majCroixAccueil();
+    inputHome.addEventListener('input', majCroixAccueil);
+    clearHome.addEventListener('click', (e) => {
+      e.preventDefault();
+      inputHome.value = '';
+      majCroixAccueil();
+      inputHome.focus();
+    });
+    inputHome.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        inputHome.value = '';
+        majCroixAccueil();
+      }
+    });
+  }
+</script>
 </body>
 </html>
