@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eric-occ.github.io/Searchy/sitemap.xml
